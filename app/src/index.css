@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 35 100% 65%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 8%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 53%;
+    --accent: 35 100% 65%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 15%;
+    --input: 0 0% 15%;
+    --ring: 35 100% 65%;
+    --radius: 0.625rem;
+  }
+
+  body {
+    @apply bg-black text-white;
+    font-family: 'Inter', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .liquid-glass-nav {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .liquid-glass-capsule {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(40px) saturate(150%);
+    -webkit-backdrop-filter: blur(40px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.1),
+      0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .nav-capsule-btn {
+    @apply px-5 py-2 text-sm text-white/80 transition-all duration-500;
+    border-radius: 9999px;
+    letter-spacing: -0.01em;
+  }
+
+  .nav-capsule-btn:hover {
+    background: #ffb84d;
+    color: #000000;
+  }
+
+  .cta-btn {
+    @apply px-8 py-3 text-sm font-medium transition-all duration-500;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    letter-spacing: 0.02em;
+  }
+
+  .cta-btn:hover {
+    background: #ffb84d;
+    color: #000000;
+    box-shadow: 0 0 30px rgba(255, 184, 77, 0.3);
+  }
+
+  .gallery-container {
+    --rheight: 60vh;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+    overflow: hidden;
+    margin: 10vh auto;
+  }
+
+  @media screen and (min-width: 1024px) {
+    .gallery-container {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .gallery-column {
+    perspective: 900px;
+  }
+
+  .gallery-item {
+    transform: translateZ(-1200px) rotateX(30deg) rotateZ(-5deg);
+    opacity: 0.6;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+    will-change: transform;
+    overflow: hidden;
+    border-radius: 8px;
+  }
+
+  .gallery-item.visible {
+    transform: translateZ(0) rotateX(0deg) rotateZ(0deg);
+    opacity: 1;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s ease;
+  }
+
+  .gallery-item:hover img {
+    transform: scale(1.05);
+  }
+}
